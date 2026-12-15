@@ -62,18 +62,6 @@ if (bgv && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator
   document.head.appendChild(s);
 }
 
-/* ---------- films: muted autoplay, click restarts from the beginning with sound ---------- */
-document.querySelectorAll('.panel.video').forEach(box => {
-  const frame = box.querySelector('iframe'), btn = box.querySelector('.sound');
-  if (!frame || !btn) return;
-  btn.addEventListener('click', () => {
-    const u = new URL(frame.src);
-    u.searchParams.set('mute', '0'); u.searchParams.set('autoplay', '1'); u.searchParams.set('start', '0');
-    frame.src = u.toString();
-    btn.remove();
-  });
-});
-
 /* ---------- gallery filter + lightbox ---------- */
 const gal = document.querySelector('.gallery');
 if (gal) {
